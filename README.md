@@ -28,7 +28,7 @@ Puis remettre le fichier en ligne (voir ci-dessous). Le QR code ne change jamais
 
 Les fichiers à publier : `index.html`, `carte.js`, `assets/`.
 
-- **GitHub Pages** (actuel) : remplacer `carte.js` dans le dépôt (bouton « Add file → Upload files » sur github.com), la page se met à jour en 1 minute.
+- **GitHub Pages** (actuel) : adresse https://lescapricesde1800.github.io/ — remplacer `carte.js` dans le dépôt github.com/LesCapricesde1800/lescapricesde1800.github.io (bouton « Add file → Upload files » sur github.com), la page se met à jour en 1 minute.
 - **Netlify** : app.netlify.com/drop → glisser le dossier `caprices-carte`.
 
 ## Changer le design (rare)
