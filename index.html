@@ -73,12 +73,12 @@ header{position:sticky;top:0;z-index:20;background:rgba(241,228,197,.94);
 .subs button:active{transform:scale(.97)}
 
 /* ---------- CARTE ---------- */
-main{padding:6px var(--pad) 40px;max-width:640px;margin:0 auto;min-height:70vh}
+main{touch-action:pan-y;overflow-x:clip;padding:6px var(--pad) 40px;max-width:640px;margin:0 auto;min-height:70vh}
 #stage{transition:opacity .28s var(--ease),transform .28s var(--ease)}
 #stage.leave{opacity:0;transform:translateY(-8px)}
 .sec{padding-top:34px}
 .sec h2{color:var(--bx)}
-.sec h2 svg{height:clamp(52px,15vw,66px);width:auto;overflow:visible;margin-left:-6px}
+.sec h2 svg{max-width:calc(100% + 6px);height:auto;overflow:visible;margin-left:-6px}
 .sec .en-t{display:block;font-style:italic;font-size:14px;color:var(--vin);margin:10px 0 0 2px;letter-spacing:.02em}
 .filet{width:88%;height:auto;color:var(--bx);margin:8px 0 18px}
 .note{font-style:italic;font-size:15px;color:var(--vin);margin:0 0 14px}
@@ -88,11 +88,11 @@ main{padding:6px var(--pad) 40px;max-width:640px;margin:0 auto;min-height:70vh}
 .it:last-child{border-bottom:0}
 .row{display:block;width:100%;text-align:left;padding:13px 0 13px;min-height:44px}
 .l1{display:flex;align-items:baseline;gap:14px}
-.nm{flex:1;font-size:18.5px;line-height:1.25}
+.nm{flex:1;min-width:0;overflow-wrap:break-word;font-size:18.5px;line-height:1.25}
 .pr{font-size:18px;white-space:nowrap;font-variant-numeric:lining-nums}
-.ds{font-style:italic;font-size:15px;line-height:1.4;margin-top:3px;padding-right:56px}
+.ds{font-style:italic;font-size:15px;line-height:1.4;margin-top:3px;padding-right:40px;overflow-wrap:break-word}
 .gl{font-style:italic;font-size:13px;color:var(--vin);margin-top:3px}
-.vr{display:flex;justify-content:space-between;font-style:italic;font-size:15.5px;padding:3px 0 0 18px}
+.vr{display:flex;gap:12px;justify-content:space-between;font-style:italic;font-size:15.5px;padding:3px 0 0 18px}
 .vr:first-of-type{margin-top:6px}
 .bdg{display:inline-block;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--vin);
   border:1px solid rgba(117,22,46,.45);border-radius:10px;padding:2px 7px 1px;margin:6px 6px 0 0;vertical-align:middle}
@@ -113,7 +113,7 @@ main{padding:6px var(--pad) 40px;max-width:640px;margin:0 auto;min-height:70vh}
 .info{padding:14px 0 0}
 .info h3{font-weight:400;font-size:18px}
 .info p{font-style:italic;font-size:15px;margin-top:2px}
-.sup{display:flex;justify-content:space-between;font-style:italic;font-size:14px;color:var(--vin);padding-top:6px}
+.sup{display:flex;gap:12px;justify-content:space-between;font-style:italic;font-size:14px;color:var(--vin);padding-top:6px}
 /* cascade */
 .cas{opacity:0;transform:translateY(14px);animation:cas .8s var(--ease-out) forwards}
 @keyframes cas{to{opacity:1;transform:none}}
@@ -197,7 +197,7 @@ else{
 }
 
 /* ---------- rendu ---------- */
-function titre(k){var s=T[k];return '<svg viewBox="'+s.vb.join(" ")+'" aria-hidden="true"><path fill="currentColor" d="'+s.d+'"/></svg>'}
+function titre(k){var s=T[k],H=innerWidth<380?54:64;return '<svg viewBox="'+s.vb.join(" ")+'" width="'+Math.round(s.vb[2]/s.vb[3]*H)+'" height="'+H+'" aria-hidden="true"><path fill="currentColor" d="'+s.d+'"/></svg>'}
 function plat(p){
   var food=Array.isArray(p.allergenes), h='<li class="it">';
   h+= food?'<button class="row" type="button" aria-expanded="false">':'<div class="row">';
